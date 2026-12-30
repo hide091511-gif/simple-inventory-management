@@ -1,0 +1,19 @@
+server:
+  address: 127.0.0.1
+  port: 18080
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  datasource:
+    url: ${APP_DB_URL}
+    username: ${APP_DB_USER}
+    password: ${APP_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+    clean-disabled: true
+    baseline-on-migrate: false
