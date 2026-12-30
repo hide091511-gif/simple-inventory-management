@@ -22,3 +22,13 @@ PC周辺機器や事務用品などを管理する人向けの、シンプルな
 企画、要件定義、基本設計、API一覧の作成段階です。詳細設計、アプリ実装、実動作確認、画面画像、起動手順の確定は今後の工程です。
 
 このREADMEは初期版です。実装・試験の結果と実際のAI活用内容は、確認した内容だけを順次追記します。
+
+## 設計資料
+
+- [企画書](docs/planning.pdf)
+- [要件定義書](docs/requirements.pdf)
+- [基本設計書](docs/basic-design.pdf) / [編集用drawio](docs/basic-design.drawio)
+- [API一覧](docs/api-list.pdf)
+- [編集用設計概要](docs/design-spec.md) / [変更履歴](docs/CHANGELOG.md)
+
+PDFは作成済みの記入案です。実装・提出とは区別します。PDFの改版時は編集元・変更理由とともにGitで管理します。

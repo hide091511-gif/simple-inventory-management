@@ -1,0 +1,26 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.properties
+application-local.yml
+application-local.yaml
+# Build/cache
+target/
+node_modules/
+dist/
+build/
+.gradle/
+.vscode/
+.idea/
+*.log
+# Local data and temporary files
+*.sqlite
+*.sqlite3
+*.db
+mysql-data/
+tmp/
+.DS_Store
+Thumbs.db
