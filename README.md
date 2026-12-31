@@ -144,11 +144,13 @@ API試験ではテスト専用データを使用し、削除後に既存デー�
 
 ## 設計資料・版管理
 
-- [企画書](docs/planning.pdf)（初版の目的を維持）
-- [要件定義書](docs/requirements.pdf)
-- [基本設計書](docs/basic-design.pdf) / [編集用drawio](docs/basic-design.drawio)
-- [API一覧](docs/api-list.pdf)
+- 企画書（初版の目的を維持）：[Markdown](docs/planning.md) / [PDF原本](docs/planning.pdf)
+- 要件定義書：[Markdown](docs/requirements.md) / [PDF原本](docs/requirements.pdf)
+- 基本設計書：[Markdown](docs/basic-design.md) / [PDF原本](docs/basic-design.pdf) / [編集用drawio](docs/basic-design.drawio)
+- API一覧：[Markdown](docs/api-list.md) / [PDF原本](docs/api-list.pdf)
 - [編集用設計仕様](docs/design-spec.md) / [実装版の範囲](docs/prototype.md) / [変更履歴](docs/CHANGELOG.md)
+
+**資料の閲覧方法**：Markdown版はGitHub上で直接読めます。学校指定様式・図の正式なレイアウトはPDF原本を参照してください。
 
 **PDFの閲覧について**：GitHub内のプレビューでは、閲覧環境によって「コードブロックをレンダリングできません」と表示される場合があります。この場合もPDFファイルはダウンロードできます。上記のPDFリンクを開き、ファイル画面右上のダウンロードボタン（↓）から保存し、PDF閲覧ソフトやブラウザーで開いてください。開発環境でダウンロード後の閲覧を確認しています。
 
