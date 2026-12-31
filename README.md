@@ -1,37 +1,146 @@
 # かんたん備品管理
 
-備品の数量と保管場所をひと目で確認できるアプリ。
+**備品の数量と保管場所をひと目で確認できるアプリ。**
 
-## 概要
+実装版 V1.0.0 / 提出資料 V1.1（2026年12月31日）
 
-PC周辺機器や事務用品などを管理する人向けの、シンプルなローカルWebアプリを制作します。備品情報の登録・一覧・詳細・検索・編集・削除を行い、MySQLに保存する設計です。
+## 概要と開発背景
 
-## 制作の目的
+PC周辺機器や事務用品を管理する人が、備品の名称・数量・保管場所を簡単に確認できるローカルWebアプリです。紙や複数の記録に頼らず、登録した情報を検索・更新できます。単一の管理担当者によるローカル運用を想定しています。
 
-職業訓練の修了制作として、要件整理、画面・データ設計、API実装、データベース連携、実動作検証、Gitによる版管理までの開発工程を実践します。
+職業訓練の修了制作として、また個人の研究・学習の一環として、企画から要件定義、設計、実装、DB接続、試験、Git版管理までを一通り実践することを目的としました。既存の共通開発環境を利用した構築・検証の再現性も検討しました。
 
-## 技術構成（予定）
+## 主な機能と工夫
 
-- フロントエンド：React、TypeScript、Vite
-- バックエンド：Java、Spring Boot
-- データベース：MySQL
-- 版管理：Git、GitHub
+- 備品の一覧・詳細表示、新規登録、検索、編集、削除。
+- 名称は部分一致、分類は完全一致。両方指定した場合はAND検索。
+- 必須入力と数量の検証、編集キャンセル、削除前の確認。
+- 変更内容はMySQLへ保存し、画面を閉じて再表示しても保持。
+- 操作を単純にし、余白・文字の大きさ・色を揃え、削除などの操作を見分けやすくした。
+- 今回はローカル単一利用者向け。ログイン、貸出管理、複数テーブルの関連付け、外部への本番公開は対象外。
 
-## 初期版の進捗記録
+## 使用技術
 
-企画、要件定義、基本設計、API一覧の作成段階です。詳細設計、アプリ実装、実動作確認、画面画像、起動手順の確定は今後の工程です。
+| 層 | 技術 |
+| --- | --- |
+| フロントエンド | React 19.3.1 / React DOM 19.3.1、TypeScript 7.1.2、Vite 8.4.6 |
+| バックエンド | Java 21対象、Spring Boot 4.2.0、Spring Security（CSRF）、JDBC |
+| データベース | MySQL 8.4（Docker）、Flywayマイグレーション |
+| ビルド・版管理 | Maven、npm、Git、GitHub |
+| 実動作環境 | Windows・Ubuntu WSL2、ローカルブラウザー |
 
-このREADMEは初期版です。実装・試験の結果と実際のAI活用内容は、確認した内容だけを順次追記します。
+Reactは依存ライブラリとしてnpmで取得・固定し、Viteのビルド成果物へ組み込まれます。実行時に別途React専用サーバーは不要です。
 
-## 設計資料
+## システム構成・ER図
 
-- [企画書](docs/planning.pdf)
+ブラウザー（React） → Viteの同一オリジンAPIプロキシ → Spring Boot REST API → MySQL。
+全接続はローカル環境に限定しています。DBの初期スキーマはFlywayで管理します。
+
+![ER図](docs/er-diagram.png)
+
+備品は `items` 1テーブルで管理します。主キーは自動採番の `item_id`。他テーブルとのリレーションは設けていません。
+
+## 起動方法（新規のローカル検証環境）
+
+以下は既存の開発環境とは別に、新規環境で再構築するための手順です。開発環境での実動作は確認済みですが、この手順での第三者環境からの再構築試験は未実施です。
+
+必要：Git、Java JDK 21、Maven 3.9系推奨、Node.js（Viteの対応条件 ^20.19.0 または >=22.12.0、24系推奨）、npm、Docker。以下はUbuntu/WSLのBashを使用します。初回の依存取得にはネット接続が必要です。
+
+### 1. ソースを取得
+
+```bash
+git clone https://github.com/hide091511-gif/simple-inventory-management.git
+cd simple-inventory-management
+```
+
+### 2. DockerとMySQLを起動
+
+Docker Desktopを起動し、Ubuntuから `docker info` が成功することを確認します。ポート13307、18080、15173が空いていることを確認してください。以下は新規専用コンテナー・新規専用ボリュームの場合のみ実行します。既存の同名コンテナーやボリュームがある場合は上書きせず、既存環境を確認してください。
+
+```bash
+read -r -s -p 'MySQL root password: ' MYSQL_ROOT_PASSWORD; printf '\n'
+read -r -s -p 'MySQL app password: ' MYSQL_PASSWORD; printf '\n'
+export MYSQL_ROOT_PASSWORD MYSQL_PASSWORD
+docker run -d --name inventory-demo-db \
+  -p 127.0.0.1:13307:3306 \
+  --mount type=volume,source=inventory-demo-data,target=/var/lib/mysql \
+  -e MYSQL_ROOT_PASSWORD -e MYSQL_PASSWORD \
+  -e MYSQL_DATABASE=inventory -e MYSQL_USER=inventory_app \
+  mysql:8.4
+unset MYSQL_ROOT_PASSWORD MYSQL_PASSWORD
+```
+
+MySQLの起動完了後、アプリユーザーで接続できることを確認します（上で設定したアプリ用パスワードを入力）。
+
+```bash
+docker exec -it inventory-demo-db mysql --protocol=TCP -h 127.0.0.1 -u inventory_app -p inventory -e 'SELECT 1;'
+```
+
+### 3. Java APIを起動（端末1）
+
+リポジトリのルートから実行します。パスワードは手順2のアプリ用を使用してください。
+
+```bash
+cd backend
+export APP_DB_URL='jdbc:mysql://127.0.0.1:13307/inventory'
+export APP_DB_USER='inventory_app'
+read -r -s -p 'MySQL app password: ' APP_DB_PASSWORD; printf '\n'
+export APP_DB_PASSWORD
+mvn -DskipTests package && java -jar target/simple-inventory-management-1.0.0.jar
+```
+
+Flywayが必要なDBテーブルを作成します。APIは127.0.0.1:18080で待ち受けます。
+
+### 4. React画面を起動（端末2）
+
+別のBash端末でリポジトリのルートから実行します。
+
+```bash
+cd frontend
+npm ci && npm run build && ./node_modules/.bin/vite preview --host 127.0.0.1 --port 15173 --strictPort
+```
+
+ブラウザーで [http://127.0.0.1:15173/items](http://127.0.0.1:15173/items) を開きます。
+
+### 5. 終了・再開・保守
+
+- 使用中はDockerエンジンとMySQL、Java、Viteを稼働させます。画面だけ閉じてもバックエンドが停止するとは限りません。
+- アプリ終了時はJava/Viteを各端末でCtrl+C。必要に応じて専用MySQLを `docker stop inventory-demo-db` で停止します。
+- 再利用時はDockerを起動し、停止済みの専用コンテナーを `docker start inventory-demo-db` で開始して、DB接続を確認してから手順3・4を実行します。データは専用ボリュームに残ります。コンテナーやボリュームを削除しないでください。
+- 開発環境ではMySQLの自動再起動（restart policy: always）を実際に確認しましたが、提出物の必須設定にはしていません。Java/Viteの自動復帰は組み込んでいません。
+- 障害時はDockerエンジン・DB接続・Java API・画面の順に確認し、起動ログを参照します。秘密値は環境変数で管理し、共有・Git登録しません。
+
+## 実装・動作確認結果
+
+| 試験 | 結果 |
+| --- | --- |
+| Java JAR・Reactビルド | PASS（実機） |
+| API経由の登録・一覧・詳細・検索・更新・削除、入力検証、CSRF拒否 | PASS（実機、API試験7項目） |
+| GUI登録・検索・詳細・編集・削除 | PASS（実機画面） |
+| 編集キャンセル、ブラウザー再表示、APIとDB照合 | PASS（実機） |
+| Docker完全停止・再起動後の同一MySQLデータ・API応答の確認 | PASS（開発環境） |
+| Java/Viteの個別再起動後の追加検証 | 未実施 |
+| 100件の一覧・検索3秒以内 | 目標、未計測 |
+| Mavenの自動テスト | コンパイル済み、実行未実施 |
+
+API試験ではテスト専用データを使用し、削除後に既存データが変更されていないことを確認しました。画面試験の検索は初回に不成立の申告がありましたが、再操作で名称・分類の併用検索が成立したことを確認しています。原因は未特定です。
+
+## 開発中の課題とAIの利用
+
+- Maven設定の形式確認で停止したため、既存設定を改変せずビルド用設定のみ修正し、Javaビルドを通しました。
+- TypeScriptのCSS型宣言が不足して停止した際は、Viteの型宣言を1件追加し、成功済みJavaビルド・npm依存を再利用してReact側だけ再ビルドしました。
+- Dockerのバックグラウンド稼働・WSLのソケット権限を切り分け、既存グループを使用する実行経路の確認後、専用MySQLに接続しました。
+- AI（ChatGPT/ナビ）は設計整理、コード・試験手順の作成、エラー分析、記録の整理に使用しました。利用者自身が要求・対象範囲・採用判断を行い、実機画面とターミナル結果で確認しました。未確認の項目は合格扱いにしていません。
+
+## 設計資料・版管理
+
+- [企画書](docs/planning.pdf)（初版の目的を維持）
 - [要件定義書](docs/requirements.pdf)
 - [基本設計書](docs/basic-design.pdf) / [編集用drawio](docs/basic-design.drawio)
 - [API一覧](docs/api-list.pdf)
-- [編集用設計概要](docs/design-spec.md) / [変更履歴](docs/CHANGELOG.md)
+- [編集用設計仕様](docs/design-spec.md) / [実装版の範囲](docs/prototype.md) / [変更履歴](docs/CHANGELOG.md)
 
-PDFは作成済みの記入案です。実装・提出とは区別します。PDFの改版時は編集元・変更理由とともにGitで管理します。
+PDF・編集資料は実装版V1.0.0に合わせて改訂し、旧版はGitの履歴に保持しています。正式な外部公開や本番リリースは今回の対象外です。
 
 ## 実機デモ（2026年12月31日）
 

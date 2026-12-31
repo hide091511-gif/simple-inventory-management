@@ -8,7 +8,7 @@
         <mxCell id="2" parent="1" value="システム構成図" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;fontSize=20;" vertex="1">
           <mxGeometry x="40" y="20" width="210" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="3" parent="1" value="かんたん備品管理｜単一管理者・ローカル環境（基本設計案）&lt;br&gt;画面・API・DBを分離し、FR-01〜06を実現する。" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=10;" vertex="1">
+        <mxCell id="3" parent="1" value="かんたん備品管理｜単一管理者・ローカル環境（基本設計 V1.1）&lt;br&gt;画面・API・DBを分離し、FR-01〜06を実現する。" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=10;" vertex="1">
           <mxGeometry x="250" y="20" width="870" height="70" as="geometry" />
         </mxCell>
         <mxCell id="4" parent="1" value="&lt;b&gt;利用者&lt;/b&gt;&lt;br&gt;&lt;br&gt;備品管理担当者&lt;br&gt;PCブラウザ" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;fontSize=16;" vertex="1">
@@ -32,16 +32,16 @@
         <mxCell id="10" parent="1" edge="1" source="6" target="7" value="DBアクセス" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;endFill=1;strokeColor=#334155;strokeWidth=1.5;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="11" parent="1" value="開発・確認・管理ツール（予定）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;" vertex="1">
+        <mxCell id="11" parent="1" value="開発・確認・管理ツール" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;" vertex="1">
           <mxGeometry x="40" y="455" width="500" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="12" parent="1" value="VS Code：ソース編集&lt;br&gt;Postman / Thunder Client：API確認&lt;br&gt;Git / GitHub：ソース版管理（外部公開は別承認）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=14;verticalAlign=top;" vertex="1">
+        <mxCell id="12" parent="1" value="Ubuntu / WSL：開発・Build&lt;br&gt;ターミナル／ブラウザ：実機確認&lt;br&gt;Git / GitHub：ソース版管理（外部公開は別承認）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=14;verticalAlign=top;" vertex="1">
           <mxGeometry x="40" y="490" width="500" height="135" as="geometry" />
         </mxCell>
         <mxCell id="13" parent="1" value="運用範囲・制約" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;" vertex="1">
           <mxGeometry x="580" y="455" width="490" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="14" parent="1" value="ローカルPCで利用。インターネット公開・複数利用者は対象外。&lt;br&gt;DB接続情報は画面・ログに出さない。&lt;br&gt;実装・接続・性能測定は未実施。" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=14;verticalAlign=top;" vertex="1">
+        <mxCell id="14" parent="1" value="ローカルPCで利用。インターネット公開・複数利用者は対象外。&lt;br&gt;DB接続情報は画面・ログに出さない。&lt;br&gt;実装・DB接続確認済み。100件性能は未測定。" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=14;verticalAlign=top;" vertex="1">
           <mxGeometry x="580" y="490" width="490" height="135" as="geometry" />
         </mxCell>
       </root>
@@ -55,7 +55,7 @@
         <mxCell id="2" parent="1" value="画面遷移図" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;fontSize=20;" vertex="1">
           <mxGeometry x="40" y="20" width="210" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="3" parent="1" value="かんたん備品管理｜4画面＋削除確認ダイアログ&lt;br&gt;実線：画面移動　破線：ダイアログ　同じ画面内の検索は移動なし" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=10;" vertex="1">
+        <mxCell id="3" parent="1" value="かんたん備品管理｜4画面＋削除確認パネル&lt;br&gt;実線：画面移動　破線：一覧内の確認　同じ画面内の検索は移動なし" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=10;" vertex="1">
           <mxGeometry x="250" y="20" width="870" height="70" as="geometry" />
         </mxCell>
         <mxCell id="4" parent="1" value="起動" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;ellipse;fillColor=#f1f5f9;strokeColor=#64748b;" vertex="1">
@@ -73,7 +73,7 @@
         <mxCell id="8" parent="1" value="&lt;b&gt;SCR-04&lt;/b&gt;&lt;br&gt;備品編集画面" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;fontSize=16;" vertex="1">
           <mxGeometry x="680" y="515" width="230" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="9" parent="1" value="削除確認ダイアログ&lt;br&gt;削除／取消" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;dashed=1;fillColor=#fff2cc;" vertex="1">
+        <mxCell id="9" parent="1" value="削除確認パネル&lt;br&gt;削除／取消" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;dashed=1;fillColor=#fff2cc;" vertex="1">
           <mxGeometry x="205" y="540" width="240" height="95" as="geometry" />
         </mxCell>
         <mxCell id="10" parent="1" edge="1" source="4" target="5" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;endFill=1;strokeColor=#334155;strokeWidth=1.5;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
@@ -152,7 +152,7 @@
         <mxCell id="6" parent="1" value="項目名" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=12;" vertex="1">
           <mxGeometry x="220" y="205" width="190" height="51" as="geometry" />
         </mxCell>
-        <mxCell id="7" parent="1" value="データ型（案）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=12;" vertex="1">
+        <mxCell id="7" parent="1" value="データ型" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=12;" vertex="1">
           <mxGeometry x="410" y="205" width="230" height="51" as="geometry" />
         </mxCell>
         <mxCell id="8" parent="1" value="必須・制約" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=12;" vertex="1">
@@ -230,7 +230,7 @@
         <mxCell id="32" parent="1" value="任意" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=12;" vertex="1">
           <mxGeometry x="640" y="511" width="380" height="51" as="geometry" />
         </mxCell>
-        <mxCell id="33" parent="1" value="PK：主キー（備品を一意に識別）　外部キーなし。&lt;br&gt;文字数などの具体的な制約は基本設計案。学校の追加指定があれば変更する。&lt;br&gt;備品1件＝DBの1行。登録・更新・削除後もMySQLへ永続化する。" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=12;" vertex="1">
+        <mxCell id="33" parent="1" value="PK：主キー（備品を一意に識別）　外部キーなし。&lt;br&gt;実装済みV1の型・文字数・制約を反映。&lt;br&gt;備品1件＝DBの1行。登録・更新・削除後もMySQLへ永続化する。" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=12;" vertex="1">
           <mxGeometry x="120" y="625" width="900" height="120" as="geometry" />
         </mxCell>
       </root>
@@ -244,13 +244,13 @@
         <mxCell id="2" parent="1" value="画面設計書" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;fontSize=20;" vertex="1">
           <mxGeometry x="40" y="20" width="210" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="3" parent="1" value="かんたん備品管理｜4画面のワイヤーフレームと画面仕様。&lt;br&gt;API名・URL・文字数は設計案。実装に先行し、学校の指定・本人確認で確定する。" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=10;" vertex="1">
+        <mxCell id="3" parent="1" value="かんたん備品管理｜4画面のワイヤーフレームと画面仕様。&lt;br&gt;API名・URL・文字数は実装済みV1に対応。" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacing=10;" vertex="1">
           <mxGeometry x="250" y="20" width="870" height="70" as="geometry" />
         </mxCell>
         <mxCell id="4" parent="1" value="SCR-01　備品一覧画面" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;fontSize=18;align=left;spacingLeft=12;" vertex="1">
           <mxGeometry x="40" y="115" width="1080" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="5" parent="1" value="ワイヤーフレーム（案）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;" vertex="1">
+        <mxCell id="5" parent="1" value="ワイヤーフレーム（設計）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;" vertex="1">
           <mxGeometry x="40" y="170" width="420" height="33" as="geometry" />
         </mxCell>
         <mxCell id="6" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;fillColor=#f8fafc;" vertex="1">
@@ -304,13 +304,13 @@
         <mxCell id="22" parent="1" value="入力項目" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
           <mxGeometry x="490" y="322" width="180" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="23" parent="1" value="備品名（部分一致）、分類（任意）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
+        <mxCell id="23" parent="1" value="名称（部分一致）、分類（完全一致・任意）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
           <mxGeometry x="670" y="322" width="450" height="38" as="geometry" />
         </mxCell>
         <mxCell id="24" parent="1" value="入力制限" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
           <mxGeometry x="490" y="360" width="180" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="25" parent="1" value="検索条件は任意。名称100字以内、分類50字以内（案）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
+        <mxCell id="25" parent="1" value="検索条件は任意。名称100字、分類50字以内" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
           <mxGeometry x="670" y="360" width="450" height="38" as="geometry" />
         </mxCell>
         <mxCell id="26" parent="1" value="ボタン／リンク" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
@@ -334,7 +334,7 @@
         <mxCell id="32" parent="1" value="画面遷移先" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
           <mxGeometry x="490" y="512" width="180" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="33" parent="1" value="登録、詳細（削除確認はダイアログ）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
+        <mxCell id="33" parent="1" value="登録、詳細（削除確認は一覧内）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
           <mxGeometry x="670" y="512" width="450" height="38" as="geometry" />
         </mxCell>
         <mxCell id="34" parent="1" value="利用API" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
@@ -358,7 +358,7 @@
         <mxCell id="40" parent="1" value="SCR-02　備品詳細画面" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;fontSize=18;align=left;spacingLeft=12;" vertex="1">
           <mxGeometry x="40" y="680" width="1080" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="41" parent="1" value="ワイヤーフレーム（案）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;" vertex="1">
+        <mxCell id="41" parent="1" value="ワイヤーフレーム（設計）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;" vertex="1">
           <mxGeometry x="40" y="735" width="420" height="33" as="geometry" />
         </mxCell>
         <mxCell id="42" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;fillColor=#f8fafc;" vertex="1">
@@ -406,7 +406,7 @@
         <mxCell id="56" parent="1" value="表示項目" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
           <mxGeometry x="490" y="849" width="180" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="57" parent="1" value="ID、備品名、分類、数量、保管場所、備考" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
+        <mxCell id="57" parent="1" value="名称、分類、数量、保管場所、備考（IDは内部管理）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
           <mxGeometry x="670" y="849" width="450" height="38" as="geometry" />
         </mxCell>
         <mxCell id="58" parent="1" value="入力項目" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
@@ -466,7 +466,7 @@
         <mxCell id="76" parent="1" value="SCR-03　備品登録画面" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;fontSize=18;align=left;spacingLeft=12;" vertex="1">
           <mxGeometry x="40" y="1245" width="1080" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="77" parent="1" value="ワイヤーフレーム（案）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;" vertex="1">
+        <mxCell id="77" parent="1" value="ワイヤーフレーム（設計）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;" vertex="1">
           <mxGeometry x="40" y="1300" width="420" height="33" as="geometry" />
         </mxCell>
         <mxCell id="78" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;fillColor=#f8fafc;" vertex="1">
@@ -508,7 +508,7 @@
         <mxCell id="90" parent="1" value="初期表示内容／ロジック" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
           <mxGeometry x="490" y="1376" width="180" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="91" parent="1" value="入力欄を空で表示（数量初期値0案）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
+        <mxCell id="91" parent="1" value="入力欄を空で表示（数量初期値0）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
           <mxGeometry x="670" y="1376" width="450" height="38" as="geometry" />
         </mxCell>
         <mxCell id="92" parent="1" value="表示項目" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
@@ -526,7 +526,7 @@
         <mxCell id="96" parent="1" value="入力制限" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
           <mxGeometry x="490" y="1490" width="180" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="97" parent="1" value="備考以外必須。数量0以上整数、文字数はER図案" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
+        <mxCell id="97" parent="1" value="備考以外必須。数量0～4294967295の整数、文字数はER図" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
           <mxGeometry x="670" y="1490" width="450" height="38" as="geometry" />
         </mxCell>
         <mxCell id="98" parent="1" value="ボタン／リンク" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
@@ -574,7 +574,7 @@
         <mxCell id="112" parent="1" value="SCR-04　備品編集画面" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;fontSize=18;align=left;spacingLeft=12;" vertex="1">
           <mxGeometry x="40" y="1810" width="1080" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="113" parent="1" value="ワイヤーフレーム（案）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;" vertex="1">
+        <mxCell id="113" parent="1" value="ワイヤーフレーム（設計）" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;" vertex="1">
           <mxGeometry x="40" y="1865" width="420" height="33" as="geometry" />
         </mxCell>
         <mxCell id="114" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;fillColor=#f8fafc;" vertex="1">
@@ -634,7 +634,7 @@
         <mxCell id="132" parent="1" value="入力制限" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">
           <mxGeometry x="490" y="2055" width="180" height="38" as="geometry" />
         </mxCell>
-        <mxCell id="133" parent="1" value="備考以外必須。数量0以上整数、文字数はER図案" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
+        <mxCell id="133" parent="1" value="備考以外必須。数量0～4294967295の整数、文字数はER図" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#64748b;fillColor=#ffffff;align=left;spacingLeft=7;fontSize=12;" vertex="1">
           <mxGeometry x="670" y="2055" width="450" height="38" as="geometry" />
         </mxCell>
         <mxCell id="134" parent="1" value="ボタン／リンク" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;rounded=0;strokeColor=#45749b;fillColor=#dae8fc;fontStyle=1;align=left;spacingLeft=5;fontSize=12;" vertex="1">

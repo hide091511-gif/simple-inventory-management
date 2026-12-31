@@ -1,11 +1,4 @@
-# 実装候補 V1
-企画・要件・基本設計・API一覧に沿ったローカル単一管理者用の備品管理です。登録、一覧・詳細、名称部分一致／分類検索、編集、削除確認、MySQL保存を対象とします。
-
-- バックエンド: Java 21 target / Spring Boot / Flyway / MySQL
-- フロントエンド: React / TypeScript / Vite
-- API: GET/POST /api/items, GET/PUT/DELETE /api/items/{id}
-- MySQL専用スキーマ inventory。既存DBとは分離し、秘密値は環境変数で指定。
-- 画面: /items, /items/{id}, /items/new, /items/{id}/edit
-- ローカル接続限定。ログイン画面は対象外、書込APIのCSRF検証は有効。
-
-これは初期実装候補です。依存ロック・実機Build・DB起動・CRUD・画面操作・永続化試験の受入完了後にREADMEの正式起動方法と画面画像を更新します。学校追加の詳細設計指定が届いた場合は差分を反映します。
+# 実装版 V1.0.0（提出資料 V1.1）
+2026-12-31。ローカル単一利用者向け備品管理の実装と実機検証を完了。登録・一覧・詳細・検索・編集・削除、MySQL保存、入力検証・CSRF、編集キャンセルを提供する。
+Java/Reactビルド、API試験、GUI操作、既存データの保持、開発環境のDocker/MySQL再起動を確認した。外部環境からの再構築・性能目標・Java/Vite個別再起動は未検証。正式外部公開、本番運用、ログイン機能は対象外。
+起動方法・操作画像・試験結果は [README](../README.md)、設計は [設計仕様](design-spec.md)、差分履歴は [CHANGELOG](CHANGELOG.md) を参照する。
